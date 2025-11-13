@@ -1,5 +1,5 @@
 @import "tailwindcss";
-
+@import 'tailwind-scrollbar-hide/v4';
 @layer base {
   body {
     @apply bg-[#3d3c3c] text-white;
