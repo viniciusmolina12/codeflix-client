@@ -1,6 +1,36 @@
 import Image from 'next/image';
 import Header from './components/Header';
 export default function Home() {
+
+   const handleShare = async () => {
+    try {
+      // await sharePdf(examId, examName)
+      const data = {
+        url: "https://int-vuemotion.bp.org.br/Portal/viewer.aspx?hide_sides=all&hide_top=all&embedded=true&details_bar=false&usertoken=0iRzDObfhZ5%2fQ%2bnhu0%2foyPYH6obBY%2bZbRgMZmtxeLNP%2bIf%2fjwmwTAiguR55d3H7Lnqt8fWzG%2fXqWyJfD44kDKMoRDX0Of%2fYGNxlri3MRUYWBIIwdfK2SOvGDU%2bSNd8jtCqKdqXgCfivrXmRlfVLtSaxJaqIWUFQlwf9WxIlPzRFhFdTHRy4m8QcuECAkGn41",
+        title: "Teste de compartilhamento",
+        text: "Estou apenas testando o compartilhamento",
+      }
+      if (navigator.share && navigator.canShare(data)) {
+        await navigator
+          .share({
+            url: "https://int-vuemotion.bp.org.br/Portal/viewer.aspx?hide_sides=all&hide_top=all&embedded=true&details_bar=false&usertoken=0iRzDObfhZ5%2fQ%2bnhu0%2foyPYH6obBY%2bZbRgMZmtxeLNP%2bIf%2fjwmwTAiguR55d3H7Lnqt8fWzG%2fXqWyJfD44kDKMoRDX0Of%2fYGNxlri3MRUYWBIIwdfK2SOvGDU%2bSNd8jtCqKdqXgCfivrXmRlfVLtSaxJaqIWUFQlwf9WxIlPzRFhFdTHRy4m8QcuECAkGn41",
+            title: "Teste de compartilhamento",
+            text: "Estou apenas testando o compartilhamento",
+          })
+          .then((data) => {
+            console.log("Sucesso ao compartilhar!", data)
+          })
+          .catch((error) => console.error(`Erro ao compartilhar!`, error))
+        return
+      } else {
+        alert(`NAO TEM`)
+      }
+    } catch (error) {
+      console.error("Erro ao compartilhar PDF:", error)
+      // Fallback: copiar link para a área de transferência
+    }
+  }
+
   return (
    <div className='relative h-screen lg:h-[140vh]  overflow-hidden'>
     <Header />
@@ -17,7 +47,7 @@ export default function Home() {
       </div>
 
     <div className='flex space-x-3'>
-      <button className='md:text-xl flex cursor-pointer items-center gap-x-2 rounded bg-white text-black px-5 py-1.5 text-sm font-semibold transition hover:opacity-75 md:px-8 md:py-2.5'>Play</button>
+      <button onClick={handleShare}  className='md:text-xl flex cursor-pointer items-center gap-x-2 rounded bg-white text-black px-5 py-1.5 text-sm font-semibold transition hover:opacity-75 md:px-8 md:py-2.5'>Play</button>
       <button className='md:text-xl flex cursor-pointer items-center gap-x-2 rounded bg-gray-600 text-white px-5 py-1.5 text-sm font-semibold transition hover:opacity-75 md:px-8 md:py-2.5'>More Info</button>
     </div>
      </main>
