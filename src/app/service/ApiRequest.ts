@@ -34,6 +34,7 @@ export async function apiRequest<T>(
   try {
     const response = await fetch(`${API_URL}/${endpoint}${queryString}`);
     if (!response.ok) {
+      console.log(response);
       throw new Error(`API request failed: ${response.statusText}`);
     }
     return await response.json();
