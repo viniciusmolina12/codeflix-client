@@ -1,30 +1,31 @@
-import Image from 'next/image';
-type MovieRowProps = {
-    sectionTitle: string;
+import { Movie as MovieType } from '@/app/types/Movie';
+import { MovieCard } from '@/app/components/MovieCard';
+
+interface MovieRowProps {
+  sectionTitle: string;
+  movies: MovieType[];
 }
-type MovieCardProps = {
-    index: number;
+
+export interface MovieCardProps {
+  movie: MovieType;
 }
-const MovieCard = ({index}: MovieCardProps) => {
-    return (
-        <div className='md:h-40 md:min-w-[300px] group h-28 min-w-[200px] lg:h-52 lg:min-w-[400px] relative transition duration-200 ease-in-out transform bg-gradient-to-t from-transparent to-black  hover:scale-110 hover:z-50'>
-            <Image src={`/the-witcher.jpeg`} alt='The Witcher' className='rounded' fill={true} />
-        </div>
-    );
-}
-const MovieRow = ({sectionTitle}: MovieRowProps) => {
-    return (
-      <div className='flex-col space-y-4'>
+export const MovieRow: React.FC<MovieRowProps> = async ({
+  sectionTitle,
+  movies,
+}) => {
+  return (
+    <div className='flex-col space-y-2'>
       <div className='flex'>
-          <h2 className='-ml-2 inline-flex items-center text-2xl font-bold'>{sectionTitle}</h2>
+        <h2 className='my-4 inline-flex items-center text-2xl font-bold'>
+          {sectionTitle}
+        </h2>
       </div>
-      <div className='-ml-8 flex space-x-4 overflow-x-scroll scrollbar-hide p-6'>
-      
-          {[1,2,3,4,5,6, 7].map((index) => (
-              <MovieCard key={index} index={index} />
-          ))}
+
+      <div className='grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-8'>
+        {movies.map((movie) => (
+          <MovieCard key={movie.id} movie={movie} />
+        ))}
       </div>
     </div>
-    );
-  }
-export { MovieRow };
+  );
+};

@@ -1,29 +1,26 @@
-'use client';
 import Header from './components/Header';
 import { MovieRow } from './components/MovieRow';
 import { Banner } from './components/Banner';
+import { getFeaturedMovies, getMoviesByGenre } from './service/MovieService';
 
 
-export default function Home() {
-  const handleShare = () => {
-    if (navigator.share) {
-      navigator.share({
-        title: 'The Witcher',
-        text: 'The Witcher is a great show',
-        url: 'https://www.thewitcher.com',
-      });
-    }else{
-      alert('Your browser does not support sharing');
-    }
-  }
+export default async function Home() {
+
+  const featuredMovies = await getFeaturedMovies('101');
+  const genres = ['Drama', 'Action', 'Comedy', 'Animation'];
+  const movies = await Promise.all(genres.map(async (genre) => {
+    const movies = await getMoviesByGenre(genre);
+    return {sectionTitle: genre, movies: movies};
+  }));
+
   return (
-   <div className='relative h-screen lg:h-[140vh]  overflow-hidden'>
+   <div className='relative h-screen lg:h-[140vh] '>
     <Header />
-    <Banner />
+    <Banner movie={featuredMovies} />
      <main className='relative pb-24 pl-4 lg:pl-16  '>
-       <MovieRow sectionTitle='Featured' />
-       <MovieRow sectionTitle='Featured' />
-       <MovieRow sectionTitle='Featured' />
+       {movies.map((movie, index) => (
+        <MovieRow key={index} sectionTitle={movie.sectionTitle} movies={movie.movies} />
+       ))}
      </main>
    </div>
   );
